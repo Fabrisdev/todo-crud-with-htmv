@@ -1,4 +1,5 @@
 const createTaskButton = document.getElementById("create-task-button");
+const deleteTaskButtons = document.querySelector(".delete-task-button");
 const resultMessage = document.getElementById("result-message");
 
 createTaskButton.addEventListener("click", async () => {
@@ -11,4 +12,8 @@ createTaskButton.addEventListener("click", async () => {
 
 	const { _error, message } = await response.json();
 	resultMessage.innerHTML = message;
+});
+
+deleteTaskButtons.forEach((button) => {
+	console.log("delete", button.dataset.taskId);
 });
