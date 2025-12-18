@@ -1,6 +1,6 @@
 import { type RouteParams, view } from "htmv";
 
-const tasks: Task[] = [];
+let tasks: Task[] = [];
 
 type Task = {
 	id: string;
@@ -36,5 +36,19 @@ export function POST(params: RouteParams) {
 	return JSON.stringify({
 		error: false,
 		message: "Task created succesfully",
+	});
+}
+
+export function DELETE(params: RouteParams) {
+	const { id } = params.query;
+	if (id === undefined)
+		return JSON.stringify({
+			error: true,
+			message: "Missing id",
+		});
+	tasks = tasks.filter((task) => task.id !== id);
+	return JSON.stringify({
+		error: false,
+		message: "Task deleted succesfully",
 	});
 }
