@@ -14,6 +14,8 @@
         <h2>{task.title}</h2>
         <p>{task.description}</p>
         <input type="checkbox" :checked={task.done}>
+        <p>ID: {task.id}</p>
+        <button class="delete-task-button" data-task-id="{task.id}">Delete task</button>
       </li>
     </For>
   </ol>
