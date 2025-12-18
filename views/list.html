@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>TODO CRUD WITH HTMV</title>
+</head>
+
+<body>
+  <h1>Available tasks are:</h1>
+  <ol>
+    <For task in tasks>
+      <li>
+        <h2>{task.title}</h2>
+        <p>{task.description}</p>
+        <input type="checkbox" :checked="{task.done}">
+      </li>
+    </For>
+  </ol>
+</body>
+</html>
