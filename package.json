@@ -1,0 +1,19 @@
+{
+  "name": "todo-crud-with-htmv",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "htmv": "^0.0.44"
+  },
+  "scripts": {
+    "dev": "bun --watch .",
+    "start": "bun index.ts"
+  }
+}
