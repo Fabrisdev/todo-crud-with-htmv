@@ -20,6 +20,12 @@ if (deleteTaskButtons === null) throw new Error("nose");
 console.log(deleteTaskButtons);
 deleteTaskButtons.forEach((button) => {
 	button.addEventListener("click", async () => {
-		console.log("delete", button.dataset.taskId);
+		const id = button.dataset.taskId;
+		const url = `http://localhost:3000?id=${id}`;
+		const response = await fetch(url, {
+			method: "DELETE",
+		});
+		const { message } = await response.json();
+		resultMessage.innerHTML = message;
 	});
 });
