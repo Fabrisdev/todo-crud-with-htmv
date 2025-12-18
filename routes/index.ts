@@ -1,5 +1,7 @@
 import { type RouteParams, view } from "htmv";
 
+const tasks: Task[] = [];
+
 type Task = {
 	title: string;
 	description: string;
@@ -7,24 +9,6 @@ type Task = {
 };
 
 export default async (_params: RouteParams) => {
-	const tasks: Task[] = [
-		{
-			title: "Clean the house",
-			description: "I should clean the bathroom and living room",
-			done: false,
-		},
-		{
-			title: "Make a chocolate cake",
-			description: "It should have some sparkles",
-			done: false,
-		},
-		{
-			title: "Do the dishes",
-			description: "There's a ton to clean",
-			done: true,
-		},
-	];
-
 	return await view("list", {
 		tasks,
 	});
@@ -42,6 +26,11 @@ export function POST(params: RouteParams) {
 			error: true,
 			message: "Missing description",
 		});
+	tasks.push({
+		title,
+		description,
+		done: false,
+	});
 	return JSON.stringify({
 		error: false,
 		message: "Task created succesfully",
