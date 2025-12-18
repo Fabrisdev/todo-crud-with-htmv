@@ -1,5 +1,7 @@
+/// <reference lib="dom" />
+
 const createTaskButton = document.getElementById("create-task-button");
-const deleteTaskButtons = document.querySelector(".delete-task-button");
+const deleteTaskButtons = document.querySelectorAll(".delete-task-button");
 const resultMessage = document.getElementById("result-message");
 
 createTaskButton.addEventListener("click", async () => {
@@ -14,6 +16,10 @@ createTaskButton.addEventListener("click", async () => {
 	resultMessage.innerHTML = message;
 });
 
+if (deleteTaskButtons === null) throw new Error("nose");
+console.log(deleteTaskButtons);
 deleteTaskButtons.forEach((button) => {
-	console.log("delete", button.dataset.taskId);
+	button.addEventListener("click", async () => {
+		console.log("delete", button.dataset.taskId);
+	});
 });
