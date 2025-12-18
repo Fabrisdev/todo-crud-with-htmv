@@ -9,6 +9,6 @@ createTaskButton.addEventListener("click", async () => {
 		method: "POST",
 	});
 
-	const { error, message } = await response.json();
+	const { _error, message } = await response.json();
 	resultMessage.innerHTML = message;
 });
