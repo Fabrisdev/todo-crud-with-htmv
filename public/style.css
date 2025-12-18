@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Roboto;
+  src: url("/public/Roboto.ttf");
+}
+
+body {
+  background-color: #333;
+  color: #fff;
+  font-family: Roboto, sans-serif;
+  height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#task-creation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background-color: #555;
+  padding: 20px;
+  width: 600px;
+}
+
+#tasks {
+  background-color: #555;
+  width: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
