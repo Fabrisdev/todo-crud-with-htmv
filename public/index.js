@@ -1,4 +1,5 @@
 const createTaskButton = document.getElementById("create-task-button");
+const resultMessage = document.getElementById("result-message");
 
 createTaskButton.addEventListener("click", async () => {
 	const title = document.getElementById("task-title").value;
@@ -7,5 +8,7 @@ createTaskButton.addEventListener("click", async () => {
 	const response = await fetch(url, {
 		method: "POST",
 	});
-	const res = await response.text();
+
+	const { error, message } = await response.json();
+	resultMessage.innerHTML = message;
 });
