@@ -25,7 +25,7 @@ export default async (_params: RouteParams) => {
 		},
 	];
 
-	return await view("example", {
+	return await view("list", {
 		tasks,
 	});
 };
