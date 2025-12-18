@@ -37,6 +37,13 @@ export function POST(params: RouteParams) {
 			error: true,
 			message: "Missing title",
 		});
-
-	return;
+	if (description === undefined)
+		return JSON.stringify({
+			error: true,
+			message: "Missing description",
+		});
+	return JSON.stringify({
+		error: false,
+		message: "Task created succesfully",
+	});
 }
