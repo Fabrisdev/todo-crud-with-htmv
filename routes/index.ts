@@ -29,3 +29,14 @@ export default async (_params: RouteParams) => {
 		tasks,
 	});
 };
+
+export function POST(params: RouteParams) {
+	const { title, description } = params.query;
+	if (title === undefined)
+		return JSON.stringify({
+			error: true,
+			message: "Missing title",
+		});
+
+	return;
+}
