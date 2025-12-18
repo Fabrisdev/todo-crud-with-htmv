@@ -3,6 +3,7 @@ import { type RouteParams, view } from "htmv";
 const tasks: Task[] = [];
 
 type Task = {
+	id: string;
 	title: string;
 	description: string;
 	done: boolean;
@@ -27,6 +28,7 @@ export function POST(params: RouteParams) {
 			message: "Missing description",
 		});
 	tasks.push({
+		id: crypto.randomUUID(),
 		title,
 		description,
 		done: false,
