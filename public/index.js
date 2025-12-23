@@ -15,8 +15,6 @@ createTaskButton.addEventListener("click", async () => {
 	}
 });
 
-if (deleteTaskButtons === null) throw new Error("nose");
-console.log(deleteTaskButtons);
 deleteTaskButtons.forEach((button) => {
 	button.addEventListener("click", async () => {
 		const id = button.dataset.taskId;
