@@ -1,5 +1,3 @@
-/// <reference lib="dom" />
-
 const createTaskButton = document.getElementById("create-task-button");
 const deleteTaskButtons = document.querySelectorAll(".delete-task-button");
 const resultMessage = document.getElementById("result-message");
