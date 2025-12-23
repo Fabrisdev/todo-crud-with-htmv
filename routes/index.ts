@@ -31,14 +31,7 @@ export function POST(params: RouteParams) {
 
 export function DELETE(params: RouteParams) {
 	const { id } = params.query;
-	if (id === undefined)
-		return JSON.stringify({
-			error: true,
-			message: "Missing id",
-		});
+	if (id === undefined) return badRequest("Missing id");
 	tasks = tasks.filter((task) => task.id !== id);
-	return JSON.stringify({
-		error: false,
-		message: "Task deleted succesfully",
-	});
+	return ok();
 }
