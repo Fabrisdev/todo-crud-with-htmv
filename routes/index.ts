@@ -1,4 +1,5 @@
 import { type RouteParams, view } from "htmv";
+import { badRequest, ok } from "htmv/http";
 
 let tasks: Task[] = [];
 
@@ -17,26 +18,15 @@ export default async (_params: RouteParams) => {
 
 export function POST(params: RouteParams) {
 	const { title, description } = params.query;
-	if (title === undefined)
-		return JSON.stringify({
-			error: true,
-			message: "Missing title",
-		});
-	if (description === undefined)
-		return JSON.stringify({
-			error: true,
-			message: "Missing description",
-		});
+	if (title === undefined) return badRequest("Missing title");
+	if (description === undefined) return badRequest("Missing description");
 	tasks.push({
 		id: crypto.randomUUID(),
 		title,
 		description,
 		done: false,
 	});
-	return JSON.stringify({
-		error: false,
-		message: "Task created succesfully",
-	});
+	return ok();
 }
 
 export function DELETE(params: RouteParams) {
