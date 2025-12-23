@@ -11,7 +11,7 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "htmv": "^0.0.44"
+    "htmv": "^0.0.49"
   },
   "scripts": {
     "dev": "bun --watch .",
