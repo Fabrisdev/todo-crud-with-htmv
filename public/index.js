@@ -10,8 +10,9 @@ createTaskButton.addEventListener("click", async () => {
 		method: "POST",
 	});
 
-	const { _error, message } = await response.json();
-	resultMessage.innerHTML = message;
+	if (response.ok()) {
+		resultMessage.innerHTML = "Task created succesfully";
+	}
 });
 
 if (deleteTaskButtons === null) throw new Error("nose");
@@ -23,7 +24,8 @@ deleteTaskButtons.forEach((button) => {
 		const response = await fetch(url, {
 			method: "DELETE",
 		});
-		const { message } = await response.json();
-		resultMessage.innerHTML = message;
+		if (response.ok()) {
+			resultMessage.innerHTML = "Task deleted succesfully";
+		}
 	});
 });
